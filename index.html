@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properia - Bangalore's Immersive Premium Real Estate Portal</title>
+    <!-- Link to the Version 13 premium dark/gold full-screen stylesheet -->
+    <link rel="stylesheet" href="style-v13.css">
+    <!-- jQuery Library for dynamic effects, transitions, and slider controls -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+    <!-- Immersive Edge-to-Edge Container -->
+    <div class="app-container">
+        
+        <!-- 1. Header Section: High-contrast Onyx Slate panel with Gold dividers and white controls -->
+        <header class="main-header">
+            <div class="header-container">
+                <h1 class="logo-title" id="logo-refresh">Properia</h1>
+                <div class="auth-buttons" id="header-auth-controls">
+                    <!-- Loaded dynamically via app-v13.js based on session state -->
+                    <button class="btn-wire" onclick="openModal('signup-modal')">Sign up</button>
+                    <button class="btn-wire" onclick="openModal('login-modal')">Log in</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. Main Workspace Layout -->
+        <div class="workspace-wrapper">
+            
+            <!-- Left Sidebar Panel (Luxury Dark Velvet stacks with gold active accents) -->
+            <aside class="sidebar">
+                <nav class="side-nav">
+                    <ul class="nav-links">
+                        <li class="active" data-section="home-section">Home</li>
+                        <li data-section="Buy">Buy</li>
+                        <li data-section="Rent">Rent</li>
+                        <li data-section="Sell">Sell</li>
+                        <!-- Dynamic item: hidden by default; revealed only when user logs in -->
+                        <li data-section="logout-action" id="sidebar-logout-item" style="display: none;">Logout</li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Right Content Area (Fills remaining horizontal space) -->
+            <main class="content-area">
+
+                <!-- MAIN HOME TAB (All Bangalore modules rendered inline) -->
+                <section id="home-section" class="content-section active-section">
+                    
+                    <!-- HERO BANNER: Full-width modern Bangalore skyline backdrop with gold mask -->
+                    <div class="banner-box">
+                        <div class="banner-overlay">
+                            <span class="banner-placeholder-text">Properia Bangalore Premium Living</span>
+                            <span class="banner-subtext">Discover premium Flats, Villas, and Bungalows directly from verified owners</span>
+                        </div>
+                    </div>
+
+                    <!-- OWNER PROPERTIES: Horizontal scrollable carousel with expanded grid view option -->
+                    <div class="section-container" id="owner-properties-container">
+                        <h3 class="section-title-centered">Top Owner Properties</h3>
+                        
+                        <div class="carousel-outer-wrapper">
+                            <div class="carousel-viewport">
+                                <!-- Rendered dynamically with Unsplash Indian architecture scenes by app-v13.js -->
+                                <div class="property-carousel" id="owner-properties-carousel"></div>
+                            </div>
+                            <!-- Infinite scroll arrow overlayed on the right edge of the card view -->
+                            <div class="carousel-nav-overlay">
+                                <button class="carousel-arrow-circle" id="slide-right-btn">&#8594;</button>
+                            </div>
+                        </div>
+
+                        <!-- View More properties button toggle -->
+                        <div class="view-more-container">
+                            <button class="btn-view-more" id="view-more-properties-btn">View All Properties (20)</button>
+                        </div>
+                    </div>
+
+                    <!-- TOP BROKERS: Structured 4-column grid with expanded view-more toggles -->
+                    <div class="section-container" style="margin-top: 50px; border-top: 3px solid #c29b68; padding-top: 40px;">
+                        <h3 class="partners-section-title">Top Brokers in Bangalore</h3>
+                        
+                        <!-- Populated dynamically via app-v13.js -->
+                        <div class="partners-grid" id="brokers-grid-container"></div>
+                        
+                        <div class="view-more-container">
+                            <button class="btn-view-more" id="view-more-brokers-btn">View More Brokers</button>
+                        </div>
+                    </div>
+
+                    <!-- TOP BUILDERS: Structured 4-column grid with expanded view-more toggles -->
+                    <div class="section-container" style="margin-top: 30px; border-top: 3px solid #c29b68; padding-top: 40px;">
+                        <h3 class="partners-section-title">Top Builders in Bangalore</h3>
+                        
+                        <!-- Populated dynamically via app-v13.js -->
+                        <div class="partners-grid" id="builders-grid-container"></div>
+                        
+                        <div class="view-more-container">
+                            <button class="btn-view-more" id="view-more-builders-btn">View More Builders</button>
+                        </div>
+                    </div>
+
+                    <!-- TOP LOCALITIES: Grid showing 5 primary Bangalore localities -->
+                    <div class="section-container" style="margin-top: 50px; border-top: 3px solid #c29b68; padding-top: 40px;">
+                        <h3 class="localities-title-centered">Top Localities in Bangalore</h3>
+                        
+                        <!-- Outline filters -->
+                        <div class="localities-badge-filters">
+                            <button class="locality-filter-badge active-filter" data-filter="all">All Localities</button>
+                            <button class="locality-filter-badge" data-filter="family">Family friendly</button>
+                            <button class="locality-filter-badge" data-filter="transport">Transport friendly</button>
+                            <button class="locality-filter-badge" data-filter="luxury">Luxury Residentials</button>
+                            <button class="locality-filter-badge" data-filter="emerging">Emerging Localities</button>
+                        </div>
+
+                        <!-- 3-column vertical grid populated dynamically with Bangalore images by app-v13.js -->
+                        <div class="localities-grid-3col"></div>
+                    </div>
+
+                </section>
+            </main>
+        </div>
+
+        <!-- 3. Page Footer -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Properia Real Estate Listing Platform. All Rights Reserved. Engineered for Bangalore City localization.</p>
+        </footer>
+    </div>
+
+    <!-- ==========================================
+         FLOATING OVERLAYS (WORKFLOW & DETAIL MODALS)
+         ========================================== -->
+
+    <!-- REQUIREMENT 3: FLOATING WINDOW OVERLAY FOR LOCALITY PROPERTIES -->
+    <div id="locality-properties-modal" class="modal-backdrop">
+        <div class="modal-box wide" style="flex-direction: column; max-width: 900px; max-height: 90vh;">
+            <span class="close-modal" onclick="closeModal('locality-properties-modal')">&times;</span>
+            <div style="border-bottom: 2px solid #c29b68; padding-bottom: 12px; margin-bottom: 20px;">
+                <h2 id="locality-modal-view-title" style="color: #111625; font-size: 22px; font-weight: 800; margin: 0;">Premium Properties</h2>
+                <p style="margin-top: 4px; font-size: 13px; color: #64748b;">Click any property below to view its full details and inquiry form</p>
+            </div>
+            
+            <!-- Scrollable grid container for the locality properties -->
+            <div class="locality-modal-grid" id="locality-modal-grid-container">
+                <!-- Rendered dynamically by app-v13.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING STEP 1 MODAL (Flat, Villa, Bungalow Selector) -->
+    <div id="workflow-step1-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal('workflow-step1-modal')">&times;</span>
+            <h3 class="form-title" id="workflow-intent-title">Workflow Choice</h3>
+            <p class="form-sub" id="workflow-intent-sub">Choose a property category</p>
+            
+            <div class="option-select-grid">
+                <div class="option-select-card" data-type="Flat">
+                    <span class="option-icon">🏢</span>
+                    <span class="option-title">Flat</span>
+                </div>
+                <div class="option-select-card" data-type="Villa">
+                    <span class="option-icon">🏡</span>
+                    <span class="option-title">Villa</span>
+                </div>
+                <div class="option-select-card" data-type="Bungalow">
+                    <span class="option-icon">🏰</span>
+                    <span class="option-title">Bungalow</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING STEP 2 MODAL (Locality & Price details) -->
+    <div id="workflow-step2-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal('workflow-step2-modal')">&times;</span>
+            <h3 class="form-title" id="workflow-step2-title">Details Form</h3>
+            <p class="form-sub">Specify parameters for your listing</p>
+            
+            <form id="workflow-params-form" class="listing-form" onsubmit="handleWorkflowSubmit(event)">
+                <div class="form-group">
+                    <label for="wf-locality" class="form-label">Locality in Bangalore *</label>
+                    <input type="text" id="wf-locality" class="form-control" placeholder="e.g. Indiranagar" required>
+                </div>
+                <div class="form-group">
+                    <label for="wf-price" class="form-label" id="wf-price-label">Price Range *</label>
+                    <input type="number" id="wf-price" class="form-control" placeholder="e.g. 7500000" required>
+                </div>
+
+                <!-- Sell Action Additional input parameters -->
+                <div id="wf-seller-addons" style="display: none;">
+                    <div class="form-group">
+                        <label for="wf-seller-name" class="form-label">Your Full Name *</label>
+                        <input type="text" id="wf-seller-name" class="form-control" placeholder="Enter name">
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="wf-is-student" class="form-checkbox">
+                        <label for="wf-is-student" class="checkbox-label">Are you a student?</label>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Upload Brochure File (JPG/PNG)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" class="file-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="wf-desc" class="form-label">Details / About Me *</label>
+                        <textarea id="wf-desc" rows="3" class="form-control text-area" placeholder="Write description..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <input type="reset" value="Reset" class="btn-wire" style="background-color: transparent; color: #c29b68; border-color: #c29b68;">
+                    <input type="submit" value="Submit parameters" id="wf-submit-btn" class="btn-wire-dark">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PROPERTY DETAIL OVERLAY MODAL -->
+    <div id="property-detail-modal" class="modal-backdrop" style="z-index: 1100;">
+        <div class="modal-box wide">
+            <span class="close-modal" onclick="closeModal('property-detail-modal')">&times;</span>
+            <div class="detail-display-panel">
+                <div class="detail-img-box" id="detail-img-box">IMAGE</div>
+                <div class="detail-metadata" style="margin-top:15px;">
+                    <span class="property-badge" id="detail-badge">INTENT</span>
+                    <span class="locality-tag-indicator" id="detail-tag" style="margin-left: 10px;">Tag</span>
+                </div>
+                <h3 id="detail-title" style="margin-top:10px;">Property Title</h3>
+                <p class="price-tag" id="detail-price" style="margin: 5px 0; font-size: 20px;">Price</p>
+                <p class="location-tag" id="detail-location">Location</p>
+                <p id="detail-desc" style="font-size:13px; color:#444; margin-top:10px;">Description text.</p>
+            </div>
+            <div class="detail-contact-panel">
+                <h3 style="color:#c29b68;">Contact Directly</h3>
+                <form id="contact-form-elements" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Your Name *</label>
+                        <input type="text" id="contact-sender-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Email *</label>
+                        <input type="email" id="contact-sender-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Inquiry Message *</label>
+                        <textarea id="contact-message" rows="3" class="form-control text-area" required>I am interested in this listing. Please contact me.</textarea>
+                    </div>
+                    <div style="text-align: right;">
+                        <input type="submit" value="Send Message" class="btn-wire-dark">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- BROKER INQUIRY FLOATING OVERLAY MODAL -->
+    <div id="broker-detail-modal" class="modal-backdrop">
+        <div class="modal-box wide">
+            <span class="close-modal" onclick="closeModal('broker-detail-modal')">&times;</span>
+            <div class="detail-display-panel">
+                <div class="detail-img-box" id="broker-detail-img-box">IMAGE</div>
+                <div class="detail-metadata" style="margin-top:15px;">
+                    <span class="property-badge" style="background-color: #faf2e6; color: #c29b68; border-color: #c29b68;">VERIFIED BROKER</span>
+                </div>
+                <h3 id="broker-detail-title" style="margin-top:10px; font-weight:800; color:#111625;">Agency Title</h3>
+                <p class="location-tag" id="broker-detail-agent" style="font-size:15px; font-weight:600; margin: 5px 0; color:#2e3646;">Lead Agent</p>
+                <p class="partner-rating" id="broker-detail-rating" style="margin-bottom:12px; font-size:14px;">Rating</p>
+                <p id="broker-detail-desc" style="font-size:13px; color:#475569; line-height:1.5;">Description text.</p>
+            </div>
+            <div class="detail-contact-panel">
+                <h3 style="color:#c29b68;">Consult with Agent</h3>
+                <form id="broker-contact-form-elements" onsubmit="handleBrokerContactSubmit(event)">
+                    <input type="hidden" id="hidden-broker-id">
+                    <div class="form-group">
+                        <label class="form-label">Your Name *</label>
+                        <input type="text" id="broker-sender-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Email *</label>
+                        <input type="email" id="broker-sender-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Message *</label>
+                        <textarea id="broker-contact-message" rows="3" class="form-control text-area" required>I am interested in hiring your brokerage services. Please reach out to me.</textarea>
+                    </div>
+                    <div style="text-align: right;">
+                        <input type="submit" value="Send Inquiry" class="btn-wire-dark">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUILDER INQUIRY FLOATING OVERLAY MODAL -->
+    <div id="builder-detail-modal" class="modal-backdrop">
+        <div class="modal-box wide">
+            <span class="close-modal" onclick="closeModal('builder-detail-modal')">&times;</span>
+            <div class="detail-display-panel">
+                <div class="detail-img-box" id="builder-detail-img-box">IMAGE</div>
+                <div class="detail-metadata" style="margin-top:15px;">
+                    <span class="property-badge" style="background-color: #f1fbf5; color: #10b981; border-color: #10b981;">A-GRADE BUILDER</span>
+                </div>
+                <h3 id="builder-detail-title" style="margin-top:10px; font-weight:800; color:#111625;">Company Name</h3>
+                <p class="location-tag" id="builder-detail-completed" style="font-size:15px; font-weight:600; margin: 5px 0; color:#2e3646;">Completed Projects</p>
+                <p class="partner-rating" id="builder-detail-rating" style="margin-bottom:12px; font-size:14px;">Rating</p>
+                <p id="builder-detail-desc" style="font-size:13px; color:#475569; line-height:1.5;">Description text.</p>
+            </div>
+            <div class="detail-contact-panel">
+                <h3 style="color:#c29b68;">Inquire with Corporate Office</h3>
+                <form id="builder-contact-form-elements" onsubmit="handleBuilderContactSubmit(event)">
+                    <input type="hidden" id="hidden-builder-id">
+                    <div class="form-group">
+                        <label class="form-label">Your Name *</label>
+                        <input type="text" id="builder-sender-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Email *</label>
+                        <input type="email" id="builder-sender-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Inquiry Message *</label>
+                        <textarea id="builder-contact-message" rows="3" class="form-control text-area" required>I would like to explore residential or commercial projects constructed by your company. Please contact me.</textarea>
+                    </div>
+                    <div style="text-align: right;">
+                        <input type="submit" value="Send Inquiry" class="btn-wire-dark">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div id="signup-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal('signup-modal')">&times;</span>
+            <h3 class="form-title">Create Account</h3>
+            <form id="signup-form" class="listing-form" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" id="signup-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" id="signup-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">I want to register as a: *</label>
+                    <select id="signup-role" class="form-control" required>
+                        <option value="Buyer">Buyer</option>
+                        <option value="Seller">Seller</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password *</label>
+                    <input type="password" id="signup-password" class="form-control" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-wire-dark">Sign up</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal('login-modal')">&times;</span>
+            <h3 class="form-title">Login</h3>
+            <form id="login-form" class="listing-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" id="login-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password *</label>
+                    <input type="password" id="login-password" class="form-control" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-wire-dark">Log in</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pointing directly to Version 13 controller script -->
+    <script src="app-v13.js"></script>
+</body>
+</html>
